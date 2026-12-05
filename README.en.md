@@ -241,6 +241,10 @@ tools/build_zip.sh     builds the distribution zip
 
 The native-engine parts are checked by `tests/headless_*.py` (pass the GLB as an argument or via the variables above).
 
+The canonical `extras.mmd` specification is
+[extrasMmd_schema.md in mmd2gltf-gui](https://github.com/masaka1024/mmd2gltf-gui/blob/V1.2.0/mmd2gltf/extrasMmd_schema.md).
+This add-on implements **V1.2.0** (it does not use `bones`, added in V1.3.0, and reads each bone node's `extras.mmd.flags` instead; V1.3.0 output loads as is).
+
 ## License
 
 MIT License / Copyright (c) 2026 masaka1024 — see [LICENSE](LICENSE).

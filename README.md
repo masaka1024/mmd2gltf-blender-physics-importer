@@ -317,7 +317,7 @@ tools/build_zip.sh        配布 zip の作成
 
 `extras.mmd` の仕様の正本は
 [mmd2gltf-gui の extrasMmd_schema.md](https://github.com/masaka1024/mmd2gltf-gui/blob/V1.2.0/mmd2gltf/extrasMmd_schema.md)
-です。このアドオンが実装している版は **v1.2.0** です。
+です。このアドオンが実装している版は **V1.2.0** です（V1.3.0 で増えた `bones` は使わず、各ボーンノードの `extras.mmd.flags` を読みます。V1.3.0 の出力もそのまま読めます）。
 
 ## ライセンス
 
