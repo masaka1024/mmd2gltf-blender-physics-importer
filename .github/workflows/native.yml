@@ -40,11 +40,11 @@ jobs:
           token: ${{ env.SIBLING_TOKEN }}
           path: ue5
 
-      # 層 2 の参照エンジン: UE5 リポの .upstream/unity に 74fcc16 を置く (make_ref_engine.sh の前提)
+      # 層 2 の参照エンジン: UE5 リポの .upstream/unity に 6898b5c を置く (make_ref_engine.sh の前提)
       - uses: actions/checkout@v4
         with:
           repository: masaka1024/mmd2gltf-unity-physics-importer
-          ref: 74fcc164eb3ad31296668f16ebf0d8e1591f7853
+          ref: 6898b5ceea3cd9101df4770c13117b6a5094a249
           token: ${{ env.SIBLING_TOKEN }}
           path: ue5/.upstream/unity
 

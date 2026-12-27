@@ -97,6 +97,7 @@ endfunction()
 
 mmdphys_add_test(test_load tests/test_load.cpp)
 mmdphys_add_test(test_shim_math tests/test_shim_math.cpp)
+mmdphys_add_test(test_contact_sign tests/test_contact_sign.cpp)
 
 # --- 層 2: エンジン単体のビット一致 (C# 参照エンジンの CSV と比較) ---
 # 基準 CSV は build ディレクトリに作る。テスト GLB は環境変数で渡し、リポジトリには入れない。
