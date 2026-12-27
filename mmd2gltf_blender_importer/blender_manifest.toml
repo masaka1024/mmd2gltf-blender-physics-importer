@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "mmd2gltf_blender_importer"
-version = "0.2.0"
+version = "0.2.1"
 name = "mmd2gltf Physics Importer"
 tagline = "mmd2gltf が出力した GLB の MMD 物理・トゥーン材質を Blender で再構築する"
 maintainer = "masaka1024"
