@@ -37,7 +37,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: masaka1024/mmd2gltf-ue5-physics-importer
-          ref: fix/disable-symmetric-breaking-distance  # 一時的: UE5 側の PR をマージしたら取り消す
           token: ${{ env.SIBLING_TOKEN }}
           path: ue5
 
