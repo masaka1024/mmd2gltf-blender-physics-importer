@@ -54,7 +54,7 @@ The secondary-motion engine is chosen with the **Physics engine** switch in the 
 | | Native engine (default) | Blender Bullet |
 |---|---|---|
 | What computes it | The **same in-house engine as Unity / UE5** (a C++ implementation compatible with Bullet 2.75). Blender's own physics is not used | Blender's built-in rigid-body simulation (Bullet) |
-| Fidelity | The **bake is bit-identical to the C# engine run with the Unity / UE5 playback settings** (measured on macOS arm64 and on Windows x64, each against the C# engine on the same machine; the Windows x64 library was built with MSVC 14.44 and checked on one PC) | Close, but not identical |
+| Fidelity | The **bake is bit-identical to the C# engine run with the Unity / UE5 playback settings** (measured against the C# engine on the same machine; 0.2.1 was checked on macOS arm64. On Windows x64 only the 0.2.0 library was checked, on one PC; 0.2.1 is not yet verified there) | Close, but not identical |
 | Wiring | None (no rigid-body / joint objects are created) | Required (a button builds rigid bodies and joints) |
 | How to use | Bake / real-time display | Play the timeline from the start / bake |
 | Needs | The native library (the current zip bundles macOS arm64 and Windows x64) | Nothing |
@@ -125,7 +125,7 @@ motionless IK bone and twist it (skipped IKs are reported as a warning). IK is m
 
 - Blender 4.2 or later (developed on 5.2 LTS; install-from-zip, import and bake verified on macOS arm64 with 4.2.23 LTS / 5.1.2 / 5.2.1) with the bundled glTF importer enabled
 - A `.glb` converted by `mmd2gltf-gui` (or `mmd2gltf-cs`)
-- For the native engine: macOS 11.2 or later (Apple Silicon); the library ships in the zip. The Windows (x64) library ships in the zip too (verified on Blender 5.2).
+- For the native engine: macOS 11.2 or later (Apple Silicon); the library ships in the zip. The Windows (x64) library ships in the zip too (0.2.0 was verified on Blender 5.2; 0.2.1 is not yet verified).
   Where the library is absent (Intel Mac, Linux, ...) the add-on still installs, shows the reason in the panel and uses Blender Bullet
 - Optional: `toon01.bmp`–`toon10.bmp` from the MMD distribution for shared toons
 
@@ -180,7 +180,7 @@ The native engine is not affected by these (the same engine as Unity / UE5 compu
 
 - **Native engine: physics → non-physics → physics bone chains** are not exact (the middle bone is handled with FK).
 - **Blender 4.2–4.3** (legacy action API path): verified on 4.2.23 LTS; the bake differs from 5.2 by about 1e-6 at most (4.3 not tried).
-- **Windows library** has been verified on one PC only (Windows x64 / MSVC 14.44 / Blender 5.2). Other CPUs and Blender versions are untested.
+- **Windows library**: the one bundled with 0.2.1 (MSVC 14.52, built by CI) has only passed the CI unit tests and has not been run in Blender yet. The 0.2.0 one (MSVC 14.44) was verified on one PC (Windows x64 / Blender 5.2).
 - **Blender 4.2–5.1's own glTF importer** mismatches custom vertex attributes (`_SDEF_*`, `_EDGESCALE`, `_WEIGHTTYPE`) from run to run and can crash (fixed in 5.2). When importing through this add-on they are stripped first to avoid it, so on 5.1 and earlier the mesh does not carry them (the add-on does not use them).
 
 ## Building the native library
